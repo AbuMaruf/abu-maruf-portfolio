@@ -107,6 +107,7 @@
   .hero-card-stats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
   .hero-card-stats li { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; transition: border-color .2s, transform .2s; }
   .hero-card-stats li:hover { border-color: rgba(200,245,66,.55); transform: translateY(-2px); }
+  .hero-card-stats li.wide { grid-column: 1 / -1; }
   .hero-card-stats strong { display: block; font-family: var(--font-display); color: var(--lime); font-size: 19px; letter-spacing: -.5px; }
   .hero-card-stats span { font-size: 12px; color: var(--muted); }
 
@@ -304,7 +305,7 @@
 
   /* ---------- calculators hub ---------- */
   .calculators { background: var(--bg-2); }
-  .calculators .calc-box { max-width: 1080px; }
+  .calculators .calc-box { max-width: none; }
   .calc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
   .calc-tab { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 10px 18px; font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
   .calc-tab:hover { border-color: var(--lime); }
@@ -449,6 +450,7 @@
           <li><strong>~$100K/mo</strong><span>Peak ad spend managed</span></li>
           <li><strong>3–5x</strong><span>Revenue growth</span></li>
           <li><strong>+80–90%</strong><span>ROAS improvement</span></li>
+          <li class="wide"><strong>$5M+</strong><span>Lifetime ad spend managed</span></li>
         </ul>
       </div>
     </div>
@@ -1047,7 +1049,7 @@
                 <label>ROAS scenario</label>
                 <div class="calc-scenarios" id="budget-scenarios">
                   <button type="button" class="calc-scenario" data-roas="2">2.0x<small>Conservative</small></button>
-                  <button type="button" class="calc-scenario active" data-roas="2.5">2.5x<small>Proven — Fetch The Love</small></button>
+                  <button type="button" class="calc-scenario active" data-roas="2.5">2.5x<small>Proven</small></button>
                   <button type="button" class="calc-scenario" data-roas="3">3.0x<small>Strong</small></button>
                   <button type="button" class="calc-scenario" data-roas="4">4.0x<small>Stretch</small></button>
                 </div>
