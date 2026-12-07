@@ -327,6 +327,24 @@
   .calc-cta { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
   .calc-cta a { color: var(--lime); font-weight: 600; text-decoration: none; }
   .calc-cta a:hover { text-decoration: underline; }
+  /* ---------- resources ---------- */
+  .res-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .res-filter { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 10px 18px; font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+  .res-filter:hover { border-color: var(--lime); }
+  .res-filter.active { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+  .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .res-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; transition: border-color .2s; }
+  .res-card:hover { border-color: var(--lime); }
+  .res-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .res-card h3 a { color: var(--text); text-decoration: none; }
+  .res-card h3 a:hover { color: var(--lime); }
+  .res-card p { color: var(--muted); font-size: 14.5px; line-height: 1.6; margin-bottom: 14px; }
+  .res-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; padding: 4px 10px; border-radius: 999px; }
+  .res-tag.free { background: rgba(200,245,66,.12); color: #D8F79A; border: 1px solid rgba(200,245,66,.4); }
+  .res-tag.trial { background: rgba(255,193,7,.1); color: #FFD666; border: 1px solid rgba(255,193,7,.4); }
+  .res-tag.paid { background: rgba(255,255,255,.05); color: var(--muted); border: 1px solid var(--line-2); }
+  @media (max-width: 960px) { .res-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .res-grid { grid-template-columns: 1fr; } }
   .calc-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .calc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
   .calc-row b { color: var(--text); font-weight: 600; }
@@ -396,7 +414,8 @@
       <a href="#insights"><span class="nav-num">06</span>Insights</a>
       <a href="#faq"><span class="nav-num">07</span>FAQ</a>
       <a href="#calculators"><span class="nav-num">08</span>Calculators</a>
-      <a href="#contact"><span class="nav-num">09</span>Contact</a>
+      <a href="#resources"><span class="nav-num">09</span>Resources</a>
+      <a href="#contact"><span class="nav-num">10</span>Contact</a>
     </nav>
   </div>
 </header>
@@ -1377,11 +1396,123 @@
       </div>    </div>
   </section>
 
+  <!-- RESOURCES -->
+  <section class="resources" id="resources">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">09 — Resources</span>
+        <h2 class="section-title">Free <em>resources</em></h2>
+        <p class="section-intro">Tools I actually use or recommend — free where possible. Pick what fits your workflow, skip the rest.</p>
+      </div>
+      <div class="res-filters reveal" role="tablist" aria-label="Filter resources">
+        <button class="res-filter active" data-filter="all" type="button">All</button>
+        <button class="res-filter" data-filter="ai" type="button">AI</button>
+        <button class="res-filter" data-filter="creative" type="button">Creative</button>
+        <button class="res-filter" data-filter="ugc" type="button">UGC</button>
+        <button class="res-filter" data-filter="ad-research" type="button">Ad Research</button>
+        <button class="res-filter" data-filter="analytics" type="button">Analytics</button>
+        <button class="res-filter" data-filter="automation" type="button">Automation</button>
+      </div>
+      <div class="res-grid">
+        <article class="res-card reveal" data-category="ai">
+          <h3><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></h3>
+          <p>Ad copy, hooks, angles, campaign analysis and creative briefs in one chat — the daily workhorse.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ai">
+          <h3><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></h3>
+          <p>Long-form ad copy, account audits and deep analysis with strong reasoning; Projects keep briefs organised.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ai">
+          <h3><a href="https://www.adcreative.ai" target="_blank" rel="noopener">AdCreative.ai</a></h3>
+          <p>Generates ad banners, copy and short videos, each with a predicted performance score before you spend.</p>
+          <span class="res-tag trial">Free trial</span>
+        </article>
+        <article class="res-card reveal" data-category="ai">
+          <h3><a href="https://madgicx.com" target="_blank" rel="noopener">Madgicx</a></h3>
+          <p>Agentic AI media buying for Meta: daily AI account audits, automation rules and creative insights.</p>
+          <span class="res-tag trial">Free trial</span>
+        </article>
+        <article class="res-card reveal" data-category="creative">
+          <h3><a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut</a></h3>
+          <p>Free short-form video editor with auto-captions and templates — built for TikTok and Reels ad cutting.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="creative">
+          <h3><a href="https://midjourney.com" target="_blank" rel="noopener">Midjourney</a></h3>
+          <p>AI image and video generation for ad visuals and product mockups when a shoot isn't an option.</p>
+          <span class="res-tag paid">Paid</span>
+        </article>
+        <article class="res-card reveal" data-category="creative">
+          <h3><a href="https://www.figma.com" target="_blank" rel="noopener">Figma</a></h3>
+          <p>Browser-based design for ad statics, landing-page mockups and reusable creative templates.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ugc">
+          <h3><a href="https://billo.app" target="_blank" rel="noopener">Billo</a></h3>
+          <p>Vetted UGC creator marketplace: brief to video ads with performance data and Partnership Ads handoff.</p>
+          <span class="res-tag paid">Paid</span>
+        </article>
+        <article class="res-card reveal" data-category="ugc">
+          <h3><a href="https://collabstr.com" target="_blank" rel="noopener">Collabstr</a></h3>
+          <p>Self-serve creator marketplace with upfront rates and escrow — find UGC creators without an agency.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ugc">
+          <h3><a href="https://insense.pro" target="_blank" rel="noopener">Insense</a></h3>
+          <p>UGC and influencer platform with briefs, contracts, payments and usage rights built in.</p>
+          <span class="res-tag paid">Paid</span>
+        </article>
+        <article class="res-card reveal" data-category="ad-research">
+          <h3><a href="https://www.facebook.com/ads/library" target="_blank" rel="noopener">Meta Ad Library</a></h3>
+          <p>Every active ad on Facebook, Instagram and Threads — search any competitor by name or keyword.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ad-research">
+          <h3><a href="https://ads.tiktok.com/business/creativecenter" target="_blank" rel="noopener">TikTok Creative Center</a></h3>
+          <p>TikTok's free Top Ads library with CTR rankings and second-by-second engagement graphs.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="ad-research">
+          <h3><a href="https://www.foreplay.co" target="_blank" rel="noopener">Foreplay</a></h3>
+          <p>Ad research and smart swipe file: save ads, track competitors and turn winners into AI briefs.</p>
+          <span class="res-tag trial">Free trial</span>
+        </article>
+        <article class="res-card reveal" data-category="ad-research">
+          <h3><a href="https://minea.com" target="_blank" rel="noopener">Minea</a></h3>
+          <p>Ad spy and product research across Facebook, TikTok and Pinterest with engagement and run-duration filters.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="analytics">
+          <h3><a href="https://www.contentsquare.com" target="_blank" rel="noopener">Contentsquare</a></h3>
+          <p>Heatmaps, session recordings and funnels — see where landing pages leak before you blame the ad.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="analytics">
+          <h3><a href="https://triplewhale.com" target="_blank" rel="noopener">Triple Whale</a></h3>
+          <p>Shopify-first ecommerce analytics and attribution — answers which ad actually drove the sale.</p>
+          <span class="res-tag free">Free</span>
+        </article>
+        <article class="res-card reveal" data-category="analytics">
+          <h3><a href="https://motionapp.com" target="_blank" rel="noopener">Motion</a></h3>
+          <p>Creative analytics: AI-tags every creative by hook and format and shows what drives results.</p>
+          <span class="res-tag paid">Paid</span>
+        </article>
+        <article class="res-card reveal" data-category="automation">
+          <h3><a href="https://bir.ch" target="_blank" rel="noopener">Bïrch</a></h3>
+          <p>Rule-based ad automation across Meta, Google and TikTok — auto-pause losers, scale winners, Slack alerts.</p>
+          <span class="res-tag trial">Free trial</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="container contact-inner">
       <div class="sec-head reveal">
-        <span class="sec-num">09 — Contact</span>
+        <span class="sec-num">10 — Contact</span>
         <h2 class="section-title">Let's talk <em>growth</em></h2>
         <p class="section-intro">Hiring for a growth or performance marketing role? Send me the brief — I'll reply with what I'd do in the first 30 days.</p>
       </div>
@@ -1477,7 +1608,7 @@
 
   /* ---------- sticky nav: active section ---------- */
   var navLinks = document.querySelectorAll("#site-nav a");
-  var sections = ["results", "case-studies", "skills", "process", "experience", "insights", "faq", "calculators", "contact"]
+  var sections = ["results", "case-studies", "skills", "process", "experience", "insights", "faq", "calculators", "resources", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   function setActive(id) {
@@ -1612,6 +1743,20 @@
         panel.classList.add("active");
         panel.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
       }
+    });
+  });
+
+
+  /* ---------- resources filter ---------- */
+  var resFilters = document.querySelectorAll(".res-filter");
+  resFilters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      resFilters.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll(".res-card").forEach(function (card) {
+        card.style.display = (f === "all" || card.getAttribute("data-category") === f) ? "" : "none";
+      });
     });
   });
 
