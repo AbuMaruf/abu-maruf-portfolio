@@ -301,6 +301,48 @@
   @media (max-width: 960px) { .insights-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .insights-grid { grid-template-columns: 1fr; } .calc-result { grid-template-columns: 1fr; } }
 
+
+  /* ---------- calculators hub ---------- */
+  .calculators { background: var(--bg-2); }
+  .calculators .calc-box { max-width: 1080px; }
+  .calc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .calc-tab { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 10px 18px; font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+  .calc-tab:hover { border-color: var(--lime); }
+  .calc-tab.active { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+  .calc-panel { display: none; }
+  .calc-panel.active { display: block; }
+  .calc-question { font-family: var(--font-display); font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; letter-spacing: -.3px; margin-bottom: 22px; }
+  .calc-tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; }
+  .calc-input { width: 100%; background: rgba(255,255,255,.05); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 10px 12px; margin-bottom: 8px; }
+  .calc-input:focus { outline: none; border-color: var(--lime); }
+  .calc-verdict { border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 14.5px; line-height: 1.55; }
+  .calc-verdict strong { display: block; font-family: var(--font-display); font-size: 16px; margin-bottom: 2px; }
+  .calc-verdict.good { background: rgba(200,245,66,.08); border: 1px solid rgba(200,245,66,.45); color: #D8F79A; }
+  .calc-verdict.good strong { color: var(--lime); }
+  .calc-verdict.warn { background: rgba(245,197,66,.08); border: 1px solid rgba(245,197,66,.45); color: #F5D68A; }
+  .calc-verdict.warn strong { color: #F5C542; }
+  .calc-verdict.bad { background: rgba(242,109,109,.08); border: 1px solid rgba(242,109,109,.45); color: #F5A8A8; }
+  .calc-verdict.bad strong { color: #F26D6D; }
+  .calc-formula { color: var(--faint); font-size: 12.5px; margin-top: 18px; }
+  .calc-cta { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+  .calc-cta a { color: var(--lime); font-weight: 600; text-decoration: none; }
+  .calc-cta a:hover { text-decoration: underline; }
+  .calc-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .calc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .calc-row b { color: var(--text); font-weight: 600; }
+  .health-q { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .health-q p { font-size: 14.5px; margin-bottom: 10px; }
+  .health-btns { display: flex; gap: 8px; }
+  .health-btn { padding: 7px 16px; }
+  .health-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .health-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8FBF1F, var(--lime)); transition: width .5s ease; }
+  .health-progress { font-family: var(--font-mono); font-size: 12px; color: var(--faint); margin-bottom: 6px; display: block; }
+  .health-fixes { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .health-fixes-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+  .health-fix { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+  .health-fix strong { color: var(--lime); display: block; font-size: 12px; font-family: var(--font-mono); letter-spacing: .5px; margin-bottom: 3px; text-transform: uppercase; }
+  @media (max-width: 860px) { .calc-tool-grid { grid-template-columns: 1fr; } }
+
   /* ---------- responsive ---------- */
   @media (max-width: 960px) {
     .hero-inner { grid-template-columns: 1fr; gap: 40px; }
@@ -353,7 +395,8 @@
       <a href="#experience"><span class="nav-num">05</span>Experience</a>
       <a href="#insights"><span class="nav-num">06</span>Insights</a>
       <a href="#faq"><span class="nav-num">07</span>FAQ</a>
-      <a href="#contact"><span class="nav-num">08</span>Contact</a>
+      <a href="#calculators"><span class="nav-num">08</span>Calculators</a>
+      <a href="#contact"><span class="nav-num">09</span>Contact</a>
     </nav>
   </div>
 </header>
@@ -678,38 +721,6 @@
     </div>
   </section>
 
-  <!-- CALCULATOR -->
-  <section class="calculator" id="calculator">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="sec-num">Try it — Growth calculator</span>
-        <h2 class="section-title">What could your ad spend <em>return?</em></h2>
-        <p class="section-intro">Move the slider to your monthly budget and pick a ROAS scenario from results I've actually delivered.</p>
-      </div>
-      <div class="calc-box reveal">
-        <div class="calc-field">
-          <label for="calc-spend">Monthly ad spend <output id="calc-spend-out" for="calc-spend">$10,000</output></label>
-          <input class="calc-range" type="range" id="calc-spend" min="1000" max="100000" step="500" value="10000">
-          <div class="calc-range-labels"><span>$1,000</span><span>$100,000</span></div>
-        </div>
-        <div class="calc-field">
-          <label>ROAS scenario</label>
-          <div class="calc-scenarios" id="calc-scenarios">
-            <button type="button" class="calc-scenario" data-roas="2">2.0x<small>Conservative</small></button>
-            <button type="button" class="calc-scenario active" data-roas="2.5">2.5x<small>Proven — Fetch The Love</small></button>
-            <button type="button" class="calc-scenario" data-roas="3">3.0x<small>Strong</small></button>
-            <button type="button" class="calc-scenario" data-roas="4">4.0x<small>Stretch</small></button>
-          </div>
-        </div>
-        <div class="calc-result">
-          <div class="calc-stat"><strong id="calc-revenue">$25,000</strong><span>Estimated monthly revenue</span></div>
-          <div class="calc-stat"><strong id="calc-profit">$15,000</strong><span>Revenue above ad spend</span></div>
-        </div>
-        <p class="calc-note">Estimates only, from ROAS I've delivered on key campaigns (2–2.5x) and revenue growth of 3–4x in my first year at LUXOS. Not a guarantee — every account, market and creative is different.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- SKILLS & TOOLS -->
   <section class="skills" id="skills">
     <div class="container">
@@ -971,11 +982,406 @@
     </div>
   </section>
 
+  <!-- CALCULATORS HUB -->
+  <section class="calculators" id="calculators">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">08 — Calculators</span>
+        <h2 class="section-title">Ad <em>calculators</em></h2>
+        <p class="section-intro">Free tools to check your ads before you spend more. Enter your real numbers — every result updates live.</p>
+      </div>
+      <div class="calc-tabs reveal" role="tablist" aria-label="Ad calculators">
+        <button type="button" class="calc-tab active" data-tool="budget">Budget &amp; Revenue</button>
+        <button type="button" class="calc-tab" data-tool="breakeven">Break-even ROAS</button>
+        <button type="button" class="calc-tab" data-tool="profit">Profit per Order</button>
+        <button type="button" class="calc-tab" data-tool="cpp">Cost per Purchase</button>
+        <button type="button" class="calc-tab" data-tool="health">Ads Health Check</button>
+        <button type="button" class="calc-tab" data-tool="ltv">LTV : CAC</button>
+        <button type="button" class="calc-tab" data-tool="mer">MER</button>
+      </div>
+
+      <div class="calc-panel active" id="tool-budget">
+        <div class="calc-box reveal">
+          <p class="calc-question">How much revenue will my budget bring?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field">
+                <label>Mode</label>
+                <div class="calc-scenarios" id="budget-modes">
+                  <button type="button" class="calc-scenario active" data-mode="budget">My ad budget</button>
+                  <button type="button" class="calc-scenario" data-mode="goal">My sales goal</button>
+                </div>
+              </div>
+              <div class="calc-field" id="budget-spend-field" data-key="spend" data-min="1000" data-max="100000" data-step="500" data-default="10000" data-fmt="money">
+                <label>Monthly ad spend <output>$10,000</output></label>
+                <input class="calc-input" type="number" min="1000" max="100000" step="500" value="10000" aria-label="Monthly ad spend">
+                <input class="calc-range" type="range" min="1000" max="100000" step="500" value="10000" aria-label="Monthly ad spend slider">
+                <div class="calc-range-labels"><span>$1,000</span><span>$100,000</span></div>
+              </div>
+              <div class="calc-field" id="budget-goal-field" data-key="goal" data-min="5000" data-max="500000" data-step="5000" data-default="50000" data-fmt="money" hidden>
+                <label>Monthly sales goal <output>$50,000</output></label>
+                <input class="calc-input" type="number" min="5000" max="500000" step="5000" value="50000" aria-label="Monthly sales goal">
+                <input class="calc-range" type="range" min="5000" max="500000" step="5000" value="50000" aria-label="Monthly sales goal slider">
+                <div class="calc-range-labels"><span>$5,000</span><span>$500,000</span></div>
+              </div>
+              <div class="calc-field">
+                <label>ROAS scenario</label>
+                <div class="calc-scenarios" id="budget-scenarios">
+                  <button type="button" class="calc-scenario" data-roas="2">2.0x<small>Conservative</small></button>
+                  <button type="button" class="calc-scenario active" data-roas="2.5">2.5x<small>Proven — Fetch The Love</small></button>
+                  <button type="button" class="calc-scenario" data-roas="3">3.0x<small>Strong</small></button>
+                  <button type="button" class="calc-scenario" data-roas="4">4.0x<small>Stretch</small></button>
+                </div>
+              </div>
+              <div class="calc-field" data-key="aov" data-min="10" data-max="500" data-step="5" data-default="50" data-fmt="money">
+                <label>Average order value <output>$50</output></label>
+                <input class="calc-input" type="number" min="10" max="500" step="5" value="50" aria-label="Average order value">
+                <input class="calc-range" type="range" min="10" max="500" step="5" value="50" aria-label="Average order value slider">
+                <div class="calc-range-labels"><span>$10</span><span>$500</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="budget-revenue">$25,000</strong><span id="budget-revenue-label">Estimated monthly revenue</span></div>
+                <div class="calc-stat"><strong id="budget-profit">$15,000</strong><span id="budget-profit-label">Revenue above ad spend</span></div>
+                <div class="calc-stat"><strong id="budget-orders">500</strong><span>Orders</span></div>
+                <div class="calc-stat"><strong id="budget-spend-result">$10,000</strong><span id="budget-spend-label">Monthly ad spend</span></div>
+              </div>
+              <p class="calc-note" id="budget-note">If you spend $10,000 at 2.50x ROAS, you get $25,000 in revenue.</p>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: Revenue = ad spend × ROAS. Orders = revenue ÷ average order value.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-breakeven">
+        <div class="calc-box reveal">
+          <p class="calc-question">What is the most I can pay for one order?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field" data-key="price" data-min="0" data-max="500" data-step="1" data-default="100" data-fmt="money">
+                <label>Selling price <output>$100</output></label>
+                <input class="calc-input" type="number" min="0" max="500" step="1" value="100" aria-label="Selling price">
+                <input class="calc-range" type="range" min="0" max="500" step="1" value="100" aria-label="Selling price slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500</span></div>
+              </div>
+              <div class="calc-field" data-key="cogs" data-min="0" data-max="300" data-step="1" data-default="40" data-fmt="money">
+                <label>Product cost / COGS <output>$40</output></label>
+                <input class="calc-input" type="number" min="0" max="300" step="1" value="40" aria-label="Product cost / COGS">
+                <input class="calc-range" type="range" min="0" max="300" step="1" value="40" aria-label="Product cost / COGS slider">
+                <div class="calc-range-labels"><span>$0</span><span>$300</span></div>
+              </div>
+              <div class="calc-field" data-key="other" data-min="0" data-max="100" data-step="1" data-default="10" data-fmt="money">
+                <label>Other costs per order <output>$10</output></label>
+                <input class="calc-input" type="number" min="0" max="100" step="1" value="10" aria-label="Other costs per order">
+                <input class="calc-range" type="range" min="0" max="100" step="1" value="10" aria-label="Other costs per order slider">
+                <div class="calc-range-labels"><span>$0</span><span>$100</span></div>
+              </div>
+              <div class="calc-field" data-key="cpa" data-min="0" data-max="200" data-step="1" data-default="0" data-fmt="money">
+                <label>Current cost per purchase (CPA) <output>$0</output></label>
+                <input class="calc-input" type="number" min="0" max="200" step="1" value="0" aria-label="Current cost per purchase (CPA)">
+                <input class="calc-range" type="range" min="0" max="200" step="1" value="0" aria-label="Current cost per purchase (CPA) slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="be-roas">2.00x</strong><span>Break-even ROAS</span></div>
+                <div class="calc-stat"><strong id="be-max">$50</strong><span>Max CPA</span></div>
+                <div class="calc-stat"><strong id="be-profit">$50.00</strong><span>Profit at current CPA</span></div>
+                <div class="calc-stat"><strong id="be-actual">—</strong><span>Actual ROAS at current CPA</span></div>
+              </div>
+              <div class="calc-verdict warn" id="be-verdict"><strong>Add your current CPA</strong>Your break-even ROAS is 2.00x and your max CPA is $50. Enter your current cost per purchase above to check profitability.</div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: Break-even ROAS = price ÷ (price − product cost − other costs). Max CPA = price − product cost − other costs.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-profit">
+        <div class="calc-box reveal">
+          <p class="calc-question">Do I really make money on each order?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field" data-key="price" data-min="0" data-max="500" data-step="1" data-default="60" data-fmt="money">
+                <label>Selling price <output>$60</output></label>
+                <input class="calc-input" type="number" min="0" max="500" step="1" value="60" aria-label="Selling price">
+                <input class="calc-range" type="range" min="0" max="500" step="1" value="60" aria-label="Selling price slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500</span></div>
+              </div>
+              <div class="calc-field" data-key="cogs" data-min="0" data-max="300" data-step="1" data-default="18" data-fmt="money">
+                <label>Product cost <output>$18</output></label>
+                <input class="calc-input" type="number" min="0" max="300" step="1" value="18" aria-label="Product cost">
+                <input class="calc-range" type="range" min="0" max="300" step="1" value="18" aria-label="Product cost slider">
+                <div class="calc-range-labels"><span>$0</span><span>$300</span></div>
+              </div>
+              <div class="calc-field" data-key="ship" data-min="0" data-max="100" data-step="1" data-default="8" data-fmt="money">
+                <label>Shipping / courier per order <output>$8</output></label>
+                <input class="calc-input" type="number" min="0" max="100" step="1" value="8" aria-label="Shipping / courier per order">
+                <input class="calc-range" type="range" min="0" max="100" step="1" value="8" aria-label="Shipping / courier per order slider">
+                <div class="calc-range-labels"><span>$0</span><span>$100</span></div>
+              </div>
+              <div class="calc-field" data-key="cpa" data-min="0" data-max="200" data-step="1" data-default="12" data-fmt="money">
+                <label>Cost per purchase (CPA) <output>$12</output></label>
+                <input class="calc-input" type="number" min="0" max="200" step="1" value="12" aria-label="Cost per purchase (CPA)">
+                <input class="calc-range" type="range" min="0" max="200" step="1" value="12" aria-label="Cost per purchase (CPA) slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200</span></div>
+              </div>
+              <div class="calc-field" data-key="delivered" data-min="0" data-max="100" data-step="1" data-default="90" data-fmt="pct">
+                <label>Delivered rate <output>90%</output></label>
+                <input class="calc-input" type="number" min="0" max="100" step="1" value="90" aria-label="Delivered rate">
+                <input class="calc-range" type="range" min="0" max="100" step="1" value="90" aria-label="Delivered rate slider">
+                <div class="calc-range-labels"><span>0%</span><span>100%</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="po-profit">$20.67</strong><span>Delivered profit per order</span></div>
+                <div class="calc-stat"><strong id="po-becpa">$30.60</strong><span>Break-even CPA</span></div>
+                <div class="calc-stat"><strong id="po-cost">$39.33</strong><span>Cost per delivered order</span></div>
+                <div class="calc-stat"><strong id="po-rev">$54.00</strong><span>Revenue per order placed</span></div>
+              </div>
+              <div class="calc-verdict good" id="po-verdict"><strong>Profitable</strong>Each delivered order earns $20.67 after product, shipping and ad costs.</div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: Delivered profit = price − product cost − shipping − (CPA ÷ delivered rate).</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-cpp">
+        <div class="calc-box reveal">
+          <p class="calc-question">What does each sale really cost?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field" data-key="cpm" data-min="0" data-max="200" data-step="1" data-default="25" data-fmt="money">
+                <label>CPM — cost per 1,000 reached <output>$25</output></label>
+                <input class="calc-input" type="number" min="0" max="200" step="1" value="25" aria-label="CPM — cost per 1,000 reached">
+                <input class="calc-range" type="range" min="0" max="200" step="1" value="25" aria-label="CPM — cost per 1,000 reached slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200</span></div>
+              </div>
+              <div class="calc-field" data-key="ctr" data-min="0" data-max="10" data-step="0.1" data-default="1.5" data-fmt="pct">
+                <label>CTR — click-through rate <output>1.5%</output></label>
+                <input class="calc-input" type="number" min="0" max="10" step="0.1" value="1.5" aria-label="CTR — click-through rate">
+                <input class="calc-range" type="range" min="0" max="10" step="0.1" value="1.5" aria-label="CTR — click-through rate slider">
+                <div class="calc-range-labels"><span>0%</span><span>10%</span></div>
+              </div>
+              <div class="calc-field" data-key="cvr" data-min="0" data-max="20" data-step="0.1" data-default="2.5" data-fmt="pct">
+                <label>CVR — conversion rate <output>2.5%</output></label>
+                <input class="calc-input" type="number" min="0" max="20" step="0.1" value="2.5" aria-label="CVR — conversion rate">
+                <input class="calc-range" type="range" min="0" max="20" step="0.1" value="2.5" aria-label="CVR — conversion rate slider">
+                <div class="calc-range-labels"><span>0%</span><span>20%</span></div>
+              </div>
+              <div class="calc-field" data-key="aov" data-min="0" data-max="500" data-step="1" data-default="60" data-fmt="money">
+                <label>Average order value <output>$60</output></label>
+                <input class="calc-input" type="number" min="0" max="500" step="1" value="60" aria-label="Average order value">
+                <input class="calc-range" type="range" min="0" max="500" step="1" value="60" aria-label="Average order value slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="cpp-cpc">$1.67</strong><span>Cost per click</span></div>
+                <div class="calc-stat"><strong id="cpp-cpa">$66.67</strong><span>Cost per purchase</span></div>
+                <div class="calc-stat"><strong id="cpp-purch">0.38</strong><span>Purchases per 1,000 reached</span></div>
+                <div class="calc-stat"><strong id="cpp-roas">0.90x</strong><span>ROAS</span></div>
+                <div class="calc-stat"><strong id="cpp-profit">−$6.67</strong><span>Profit per order</span></div>
+              </div>
+              <div class="calc-verdict bad" id="cpp-verdict"><strong>Weak</strong>ROAS 0.90x is below 1.0x — you spend more than you earn per order. CPM $25 is high and CTR 1.5% is low — test new creative before you spend more.</div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: CPC = CPM ÷ 1,000 ÷ CTR. CPA = CPC ÷ CVR.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-health">
+        <div class="calc-box reveal">
+          <p class="calc-question">Is my account ready to scale?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="health-q" data-fix="Set up the Meta pixel and Conversions API to send Purchase events.">
+                <p>Do your Meta pixel and Conversions API both send Purchase events?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Reconcile tracking — check the pixel, CAPI and event deduplication.">
+                <p>Do the purchases in Ads Manager roughly match your store orders?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Launch at least 3 new ads every month to keep testing.">
+                <p>Do you launch 3 or more new ads every month?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Retire ads when frequency rises or CTR falls — and replace them fast.">
+                <p>Do you replace ads when frequency rises or CTR falls?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Split prospecting from retargeting and exclude recent buyers.">
+                <p>Are prospecting and retargeting separated, with recent buyers excluded?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Work out your break-even ROAS and max CPA with the calculator above.">
+                <p>Do you know your break-even ROAS and your max CPA?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Speed up the landing page — under 3 seconds on mobile, offer visible at once.">
+                <p>Does your page load in under 3 seconds on mobile, with the offer visible at once?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+              <div class="health-q" data-fix="Add reviews, a guarantee, easy returns or COD to the page.">
+                <p>Do you show trust signals — reviews, a guarantee, easy returns or COD?</p>
+                <div class="health-btns">
+                  <button type="button" class="calc-scenario health-btn" data-answer="yes">Yes</button>
+                  <button type="button" class="calc-scenario health-btn" data-answer="no">No</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <span class="health-progress" id="health-progress">0 of 8 answered</span>
+              <div class="health-track"><div class="health-fill" id="health-bar-fill"></div></div>
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="health-score">—</strong><span>Score</span></div>
+                <div class="calc-stat"><strong id="health-pct">—</strong><span>Ready</span></div>
+              </div>
+              <div class="calc-verdict warn" id="health-verdict"><strong>Answer all 8 questions</strong>Your score and top 3 fixes will appear here once every question is answered.</div>
+              <div class="health-fixes" id="health-fixes"></div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: 8 yes/no checks across tracking, creative, structure and trust. Score 7–8 to scale.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-ltv">
+        <div class="calc-box reveal">
+          <p class="calc-question">Is each customer worth more than they cost to win?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field" data-key="aov" data-min="0" data-max="500" data-step="1" data-default="60" data-fmt="money">
+                <label>Average order value <output>$60</output></label>
+                <input class="calc-input" type="number" min="0" max="500" step="1" value="60" aria-label="Average order value">
+                <input class="calc-range" type="range" min="0" max="500" step="1" value="60" aria-label="Average order value slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500</span></div>
+              </div>
+              <div class="calc-field" data-key="margin" data-min="0" data-max="100" data-step="1" data-default="60" data-fmt="pct">
+                <label>Gross margin <output>60%</output></label>
+                <input class="calc-input" type="number" min="0" max="100" step="1" value="60" aria-label="Gross margin">
+                <input class="calc-range" type="range" min="0" max="100" step="1" value="60" aria-label="Gross margin slider">
+                <div class="calc-range-labels"><span>0%</span><span>100%</span></div>
+              </div>
+              <div class="calc-field" data-key="orders" data-min="0" data-max="12" data-step="1" data-default="3" data-fmt="num">
+                <label>Orders per customer per year <output>3</output></label>
+                <input class="calc-input" type="number" min="0" max="12" step="1" value="3" aria-label="Orders per customer per year">
+                <input class="calc-range" type="range" min="0" max="12" step="1" value="3" aria-label="Orders per customer per year slider">
+                <div class="calc-range-labels"><span>0</span><span>12</span></div>
+              </div>
+              <div class="calc-field" data-key="lifespan" data-min="0" data-max="10" data-step="0.5" data-default="2" data-fmt="num">
+                <label>Average customer lifespan (years) <output>2</output></label>
+                <input class="calc-input" type="number" min="0" max="10" step="0.5" value="2" aria-label="Average customer lifespan (years)">
+                <input class="calc-range" type="range" min="0" max="10" step="0.5" value="2" aria-label="Average customer lifespan (years) slider">
+                <div class="calc-range-labels"><span>0</span><span>10</span></div>
+              </div>
+              <div class="calc-field" data-key="cac" data-min="0" data-max="500" data-step="1" data-default="25" data-fmt="money">
+                <label>Customer acquisition cost (CAC) <output>$25</output></label>
+                <input class="calc-input" type="number" min="0" max="500" step="1" value="25" aria-label="Customer acquisition cost (CAC)">
+                <input class="calc-range" type="range" min="0" max="500" step="1" value="25" aria-label="Customer acquisition cost (CAC) slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="ltv-ltv">$216</strong><span>Customer lifetime value (LTV)</span></div>
+                <div class="calc-stat"><strong id="ltv-ratio">8.64</strong><span>LTV : CAC ratio</span></div>
+                <div class="calc-stat"><strong id="ltv-maxcac">$72</strong><span>Max affordable CAC</span></div>
+                <div class="calc-stat"><strong id="ltv-cac">$25</strong><span>Current CAC</span></div>
+              </div>
+              <div class="calc-verdict good" id="ltv-verdict"><strong>Healthy — you can afford to scale</strong>LTV : CAC of 8.64 is above 3.0x. You can afford to spend up to $72 to acquire a customer.</div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: LTV = AOV × gross margin × orders per year × lifespan years.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>
+      <div class="calc-panel" id="tool-mer">
+        <div class="calc-box reveal">
+          <p class="calc-question">How efficient is your ad spend across all channels?</p>
+          <div class="calc-tool-grid">
+            <div class="calc-inputs">
+              <div class="calc-field" data-key="revenue" data-min="0" data-max="500000" data-step="1000" data-default="50000" data-fmt="money">
+                <label>Total revenue <output>$50,000</output></label>
+                <input class="calc-input" type="number" min="0" max="500000" step="1000" value="50000" aria-label="Total revenue">
+                <input class="calc-range" type="range" min="0" max="500000" step="1000" value="50000" aria-label="Total revenue slider">
+                <div class="calc-range-labels"><span>$0</span><span>$500,000</span></div>
+              </div>
+              <div class="calc-field" data-key="meta" data-min="0" data-max="200000" data-step="500" data-default="8000" data-fmt="money">
+                <label>Meta ad spend <output>$8,000</output></label>
+                <input class="calc-input" type="number" min="0" max="200000" step="500" value="8000" aria-label="Meta ad spend">
+                <input class="calc-range" type="range" min="0" max="200000" step="500" value="8000" aria-label="Meta ad spend slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200,000</span></div>
+              </div>
+              <div class="calc-field" data-key="google" data-min="0" data-max="200000" data-step="500" data-default="5000" data-fmt="money">
+                <label>Google ad spend <output>$5,000</output></label>
+                <input class="calc-input" type="number" min="0" max="200000" step="500" value="5000" aria-label="Google ad spend">
+                <input class="calc-range" type="range" min="0" max="200000" step="500" value="5000" aria-label="Google ad spend slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200,000</span></div>
+              </div>
+              <div class="calc-field" data-key="tiktok" data-min="0" data-max="200000" data-step="500" data-default="2000" data-fmt="money">
+                <label>TikTok ad spend <output>$2,000</output></label>
+                <input class="calc-input" type="number" min="0" max="200000" step="500" value="2000" aria-label="TikTok ad spend">
+                <input class="calc-range" type="range" min="0" max="200000" step="500" value="2000" aria-label="TikTok ad spend slider">
+                <div class="calc-range-labels"><span>$0</span><span>$200,000</span></div>
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result">
+                <div class="calc-stat"><strong id="mer-total">$15,000</strong><span>Total ad spend</span></div>
+                <div class="calc-stat"><strong id="mer-mer">3.33x</strong><span>MER / blended ROAS</span></div>
+                <div class="calc-stat"><strong id="mer-revenue">$50,000</strong><span>Total revenue</span></div>
+              </div>
+              <div class="calc-rows">
+                <div class="calc-row"><span>Meta spend</span><b id="mer-meta-split">$8,000 (53%)</b></div>
+                <div class="calc-row"><span>Google spend</span><b id="mer-google-split">$5,000 (33%)</b></div>
+                <div class="calc-row"><span>TikTok spend</span><b id="mer-tiktok-split">$2,000 (13%)</b></div>
+              </div>
+              <div class="calc-verdict good" id="mer-verdict"><strong>Strong blended efficiency</strong>MER 3.33x across all channels — your blended return is healthy.</div>
+
+            </div>
+          </div>
+          <p class="calc-formula">How it works: MER = total revenue ÷ total ad spend across all channels.</p>
+          <p class="calc-cta">Want me to check your real ad account? <a href="https://wa.me/8801677353218?text=Hi%20Abu%20Maruf%2C%20I%27d%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener">Book a free consultation &rarr;</a></p>
+        </div>
+      </div>    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="container contact-inner">
       <div class="sec-head reveal">
-        <span class="sec-num">08 — Contact</span>
+        <span class="sec-num">09 — Contact</span>
         <h2 class="section-title">Let's talk <em>growth</em></h2>
         <p class="section-intro">Hiring for a growth or performance marketing role? Send me the brief — I'll reply with what I'd do in the first 30 days.</p>
       </div>
@@ -1071,7 +1477,7 @@
 
   /* ---------- sticky nav: active section ---------- */
   var navLinks = document.querySelectorAll("#site-nav a");
-  var sections = ["results", "case-studies", "skills", "process", "experience", "insights", "faq", "contact"]
+  var sections = ["results", "case-studies", "skills", "process", "experience", "insights", "faq", "calculators", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   function setActive(id) {
@@ -1184,33 +1590,324 @@
     });
   });
 
-  /* ---------- growth calculator ---------- */
-  var spendInput = document.getElementById("calc-spend");
-  var spendOut = document.getElementById("calc-spend-out");
-  var revenueOut = document.getElementById("calc-revenue");
-  var profitOut = document.getElementById("calc-profit");
-  var scenarioBtns = document.querySelectorAll("#calc-scenarios .calc-scenario");
-  var roas = 2.5;
-  function fmtMoney(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-  function updateCalc() {
-    var spend = parseFloat(spendInput.value);
-    spendOut.textContent = fmtMoney(spend);
-    var revenue = spend * roas;
-    revenueOut.textContent = fmtMoney(revenue);
-    profitOut.textContent = fmtMoney(revenue - spend);
+  /* ---------- calculators hub ---------- */
+  function hubEl(id) { return document.getElementById(id); }
+  function hubSet(id, text) { var el = hubEl(id); if (el) el.textContent = text; }
+  function hubFmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function hubFmt2(n) { return "$" + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function hubFmtS(n) { return (n < 0 ? "\u2212$" : "$") + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function hubR(n) { return (isFinite(n) ? n : 0).toFixed(2); }
+  function hubTrim(n, d) { var s = (isFinite(n) ? n : 0).toFixed(d === undefined ? 1 : d); if (s.indexOf(".") > -1) { s = s.replace(/0+$/, "").replace(/\.$/, ""); } return s; }
+  function hubVerdict(id, kind, title, body) { var el = hubEl(id); if (!el) return; el.className = "calc-verdict " + kind; el.innerHTML = "<strong>" + title + "</strong>" + body; }
+
+  /* tabs: one panel visible at a time */
+  var calcTabs = document.querySelectorAll(".calc-tab");
+  calcTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      calcTabs.forEach(function (t) { t.classList.remove("active"); });
+      tab.classList.add("active");
+      document.querySelectorAll(".calc-panel").forEach(function (p) { p.classList.remove("active"); });
+      var panel = hubEl("tool-" + tab.getAttribute("data-tool"));
+      if (panel) {
+        panel.classList.add("active");
+        panel.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+      }
+    });
+  });
+
+  /* read a panel's field values by data-key */
+  function hubValues(panelId) {
+    var v = {};
+    var panel = hubEl(panelId);
+    if (!panel) return v;
+    panel.querySelectorAll(".calc-field[data-key]").forEach(function (f) {
+      v[f.getAttribute("data-key")] = parseFloat(f.querySelector(".calc-input").value) || 0;
+    });
+    return v;
   }
-  if (spendInput) {
-    spendInput.addEventListener("input", updateCalc);
-    scenarioBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        scenarioBtns.forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        roas = parseFloat(btn.getAttribute("data-roas"));
-        updateCalc();
+
+  /* sync number input + slider + output, then run the tool's update */
+  function hubPanel(panelId, updateFn) {
+    var panel = hubEl(panelId);
+    if (!panel) return;
+    panel.querySelectorAll(".calc-field[data-key]").forEach(function (f) {
+      var num = f.querySelector(".calc-input");
+      var range = f.querySelector(".calc-range");
+      var out = f.querySelector("output");
+      var min = parseFloat(f.getAttribute("data-min"));
+      var max = parseFloat(f.getAttribute("data-max"));
+      var fmt = f.getAttribute("data-fmt");
+      function fmtVal(val) {
+        if (fmt === "money") return hubFmt(val);
+        if (fmt === "money2") return hubFmt2(val);
+        if (fmt === "pct") return hubTrim(val, 1) + "%";
+        return hubTrim(val, 1);
+      }
+      function render(val) {
+        if (out) out.textContent = fmtVal(val);
+        updateFn();
+      }
+      num.addEventListener("input", function () {
+        var v = parseFloat(num.value);
+        if (isNaN(v)) return;
+        range.value = Math.min(max, Math.max(min, v));
+        render(v);
+      });
+      num.addEventListener("change", function () {
+        var v = parseFloat(num.value);
+        if (isNaN(v)) v = parseFloat(f.getAttribute("data-default"));
+        v = Math.min(max, Math.max(min, v));
+        num.value = v; range.value = v;
+        render(v);
+      });
+      range.addEventListener("input", function () {
+        var v = parseFloat(range.value);
+        num.value = v;
+        render(v);
       });
     });
-    updateCalc();
+    updateFn();
   }
+
+  /* ---- a. Budget & Revenue ---- */
+  var budgetMode = "budget";
+  var budgetRoas = 2.5;
+  function updateBudget() {
+    var v = hubValues("tool-budget");
+    var aov = v.aov || 0;
+    if (budgetMode === "budget") {
+      var revenue = v.spend * budgetRoas;
+      hubSet("budget-revenue", hubFmt(revenue));
+      hubSet("budget-revenue-label", "Estimated monthly revenue");
+      hubSet("budget-profit", hubFmt(revenue - v.spend));
+      hubSet("budget-profit-label", "Revenue above ad spend");
+      hubSet("budget-orders", aov > 0 ? Math.round(revenue / aov).toLocaleString("en-US") : "\u2014");
+      hubSet("budget-spend-result", hubFmt(v.spend));
+      hubSet("budget-spend-label", "Monthly ad spend");
+      hubSet("budget-note", "If you spend " + hubFmt(v.spend) + " at " + hubR(budgetRoas) + "x ROAS, you get " + hubFmt(revenue) + " in revenue.");
+    } else {
+      var budget = v.goal / budgetRoas;
+      hubSet("budget-revenue", hubFmt(budget));
+      hubSet("budget-revenue-label", "Budget needed");
+      hubSet("budget-profit", hubFmt(v.goal - budget));
+      hubSet("budget-profit-label", "Profit");
+      hubSet("budget-orders", aov > 0 ? Math.round(v.goal / aov).toLocaleString("en-US") : "\u2014");
+      hubSet("budget-spend-result", hubFmt(v.goal));
+      hubSet("budget-spend-label", "Monthly sales goal");
+      hubSet("budget-note", "To reach " + hubFmt(v.goal) + " in sales at " + hubR(budgetRoas) + "x ROAS, you need " + hubFmt(budget) + " in ad spend.");
+    }
+  }
+  document.querySelectorAll("#budget-modes .calc-scenario").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#budget-modes .calc-scenario").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      budgetMode = btn.getAttribute("data-mode");
+      hubEl("budget-spend-field").hidden = budgetMode !== "budget";
+      hubEl("budget-goal-field").hidden = budgetMode !== "goal";
+      updateBudget();
+    });
+  });
+  document.querySelectorAll("#budget-scenarios .calc-scenario").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#budget-scenarios .calc-scenario").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      budgetRoas = parseFloat(btn.getAttribute("data-roas"));
+      updateBudget();
+    });
+  });
+
+  /* ---- b. Break-even ROAS ---- */
+  function updateBreakeven() {
+    var v = hubValues("tool-breakeven");
+    var margin = v.price - v.cogs - v.other;
+    if (margin <= 0) {
+      hubSet("be-roas", "\u2014");
+      hubSet("be-max", hubFmt(0));
+      hubSet("be-profit", "\u2014");
+      hubSet("be-actual", "\u2014");
+      hubVerdict("be-verdict", "bad", "No profit possible", "Your costs (" + hubFmt(v.cogs + v.other) + ") are higher than your selling price (" + hubFmt(v.price) + "). Lower your costs or raise your price.");
+      return;
+    }
+    var beRoas = v.price / margin;
+    hubSet("be-roas", hubR(beRoas) + "x");
+    hubSet("be-max", hubFmt(margin));
+    hubSet("be-profit", hubFmtS(margin - v.cpa));
+    hubSet("be-actual", v.cpa > 0 ? hubR(v.price / v.cpa) + "x" : "\u2014");
+    if (v.cpa === 0) {
+      hubVerdict("be-verdict", "warn", "Add your current CPA", "Your break-even ROAS is " + hubR(beRoas) + "x and your max CPA is " + hubFmt(margin) + ". Enter your current cost per purchase above to check profitability.");
+    } else if (v.cpa < margin) {
+      hubVerdict("be-verdict", "good", "Profitable", "Your CPA of " + hubFmt2(v.cpa) + " is below the " + hubFmt(margin) + " maximum — you keep " + hubFmt2(margin - v.cpa) + " per order.");
+    } else if (v.cpa === margin) {
+      hubVerdict("be-verdict", "warn", "Breaking even", "Your CPA equals your max CPA — profit per order is $0.00.");
+    } else {
+      hubVerdict("be-verdict", "bad", "Losing money", "Your CPA of " + hubFmt2(v.cpa) + " is above the " + hubFmt(margin) + " maximum. Lower your CPA or raise your price.");
+    }
+  }
+
+  /* ---- c. Profit per Order ---- */
+  function updateProfit() {
+    var v = hubValues("tool-profit");
+    var rate = v.delivered / 100;
+    if (rate <= 0) {
+      hubSet("po-profit", "\u2014");
+      hubSet("po-becpa", "\u2014");
+      hubSet("po-cost", "\u2014");
+      hubSet("po-rev", "\u2014");
+      hubVerdict("po-verdict", "bad", "Set a delivered rate", "With a 0% delivered rate no order ever arrives — nothing can be profitable.");
+      return;
+    }
+    var effCpa = v.cpa / rate;
+    var profit = v.price - v.cogs - v.ship - effCpa;
+    var beCpa = (v.price - v.cogs - v.ship) * rate;
+    var costDel = v.cogs + v.ship + effCpa;
+    var revPlaced = v.price * rate;
+    hubSet("po-profit", hubFmtS(profit));
+    hubSet("po-becpa", hubFmt2(Math.max(beCpa, 0)));
+    hubSet("po-cost", hubFmt2(costDel));
+    hubSet("po-rev", hubFmt2(revPlaced));
+    if (profit > 0) {
+      hubVerdict("po-verdict", "good", "Profitable", "Each delivered order earns " + hubFmt2(profit) + " after product, shipping and ad costs.");
+    } else if (profit === 0) {
+      hubVerdict("po-verdict", "warn", "Breaking even", "Each delivered order earns $0.00 — raise your price or lower your costs.");
+    } else {
+      hubVerdict("po-verdict", "bad", "Losing money", "Each delivered order loses " + hubFmt2(Math.abs(profit)) + " after product, shipping and ad costs.");
+    }
+  }
+
+  /* ---- d. Cost per Purchase ---- */
+  function updateCpp() {
+    var v = hubValues("tool-cpp");
+    var ctrF = v.ctr / 100, cvrF = v.cvr / 100;
+    var cpc = ctrF > 0 ? (v.cpm / 1000) / ctrF : NaN;
+    var cpa = (isFinite(cpc) && cvrF > 0) ? cpc / cvrF : NaN;
+    var purch = 1000 * ctrF * cvrF;
+    var roas = (isFinite(cpa) && cpa > 0) ? v.aov / cpa : NaN;
+    var profit = isFinite(cpa) ? v.aov - cpa : NaN;
+    hubSet("cpp-cpc", isFinite(cpc) ? hubFmt2(cpc) : "\u2014");
+    hubSet("cpp-cpa", isFinite(cpa) ? hubFmt2(cpa) : "\u2014");
+    hubSet("cpp-purch", hubTrim(purch, 2));
+    hubSet("cpp-roas", isFinite(roas) ? hubR(roas) + "x" : "\u2014");
+    hubSet("cpp-profit", isFinite(profit) ? hubFmtS(profit) : "\u2014");
+    var notes = [];
+    if (v.cpm > 20) notes.push("CPM " + hubFmt(v.cpm) + " is high");
+    if (v.ctr < 2) notes.push("CTR " + hubTrim(v.ctr, 1) + "% is low");
+    var noteTxt = notes.length ? " " + notes.join(" and ") + " — test new creative before you spend more." : " Test new creative before you spend more.";
+    if (!isFinite(roas)) {
+      hubVerdict("cpp-verdict", "warn", "Enter your numbers", "Add a CTR and CVR above 0% to see your cost per purchase.");
+    } else if (roas >= 2) {
+      hubVerdict("cpp-verdict", "good", "Strong", "ROAS " + hubR(roas) + "x is healthy — this funnel can scale.");
+    } else if (roas >= 1) {
+      hubVerdict("cpp-verdict", "warn", "Watch closely", "ROAS " + hubR(roas) + "x is thin." + noteTxt);
+    } else {
+      hubVerdict("cpp-verdict", "bad", "Weak", "ROAS " + hubR(roas) + "x is below 1.0x — you spend more than you earn per order." + noteTxt);
+    }
+  }
+
+  /* ---- e. Ads Health Check ---- */
+  function updateHealth() {
+    var answered = 0, yes = 0;
+    var fixes = [];
+    document.querySelectorAll("#tool-health .health-q").forEach(function (q, idx) {
+      var active = q.querySelector(".health-btn.active");
+      if (active) {
+        answered++;
+        if (active.getAttribute("data-answer") === "yes") {
+          yes++;
+        } else {
+          fixes.push({ n: idx + 1, q: q.querySelector("p").textContent, fix: q.getAttribute("data-fix") });
+        }
+      }
+    });
+    hubSet("health-progress", answered + " of 8 answered");
+    var bar = hubEl("health-bar-fill");
+    if (bar) bar.style.width = (answered / 8 * 100) + "%";
+    if (answered < 8) {
+      hubSet("health-score", "\u2014");
+      hubSet("health-pct", "\u2014");
+      hubVerdict("health-verdict", "warn", "Answer all 8 questions", "Your score and top 3 fixes will appear here once every question is answered.");
+      hubEl("health-fixes").innerHTML = "";
+      return;
+    }
+    var pct = Math.round(yes / 8 * 100);
+    hubSet("health-score", yes + " / 8");
+    hubSet("health-pct", pct + "%");
+    if (yes >= 7) {
+      hubVerdict("health-verdict", "good", "Ready to scale", "Your account has the fundamentals in place. Scale the winners and keep testing.");
+    } else if (yes >= 5) {
+      hubVerdict("health-verdict", "warn", "Almost there", "Fix the gaps below, then scale — most of the foundation is already solid.");
+    } else if (yes >= 3) {
+      hubVerdict("health-verdict", "warn", "Fix the basics first", "Several fundamentals are missing. Fix these before you raise budgets.");
+    } else {
+      hubVerdict("health-verdict", "bad", "Not ready to scale", "Too many basics are missing — scaling now would waste budget. Start with the fixes below.");
+    }
+    var top = fixes.slice(0, 3);
+    hubEl("health-fixes").innerHTML = top.length
+      ? "<p class=\"health-fixes-title\">Top 3 fixes</p>" + top.map(function (f) {
+          return "<div class=\"health-fix\"><strong>Fix " + f.n + " — " + f.q + "</strong>" + f.fix + "</div>";
+        }).join("")
+      : "";
+  }
+  document.querySelectorAll("#tool-health .health-q").forEach(function (q) {
+    q.querySelectorAll(".health-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        q.querySelectorAll(".health-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        updateHealth();
+      });
+    });
+  });
+
+  /* ---- f. LTV : CAC ---- */
+  function updateLtv() {
+    var v = hubValues("tool-ltv");
+    var ltv = v.aov * (v.margin / 100) * v.orders * v.lifespan;
+    var ratio = v.cac > 0 ? ltv / v.cac : (ltv > 0 ? Infinity : 0);
+    hubSet("ltv-ltv", hubFmt(ltv));
+    hubSet("ltv-ratio", ratio === Infinity ? "\u221e" : hubR(ratio));
+    hubSet("ltv-maxcac", hubFmt(ltv / 3));
+    hubSet("ltv-cac", hubFmt(v.cac));
+    if (v.cac === 0) {
+      hubVerdict("ltv-verdict", "warn", "Add your CAC", "Enter what you pay to acquire one customer to see your LTV : CAC ratio.");
+    } else if (ratio >= 3) {
+      hubVerdict("ltv-verdict", "good", "Healthy — you can afford to scale", "LTV : CAC of " + hubR(ratio) + " is above 3.0x. You can afford to spend up to " + hubFmt(ltv / 3) + " to acquire a customer.");
+    } else if (ratio >= 1) {
+      hubVerdict("ltv-verdict", "warn", "Watch closely", "LTV : CAC of " + hubR(ratio) + " is below 3.0x — improve retention or margins before scaling spend.");
+    } else {
+      hubVerdict("ltv-verdict", "bad", "Losing money", "LTV : CAC of " + hubR(ratio) + " is below 1.0x — each customer costs more than they return.");
+    }
+  }
+
+  /* ---- g. MER ---- */
+  function updateMer() {
+    var v = hubValues("tool-mer");
+    var total = v.meta + v.google + v.tiktok;
+    hubSet("mer-total", hubFmt(total));
+    hubSet("mer-revenue", hubFmt(v.revenue));
+    var mer = total > 0 ? v.revenue / total : NaN;
+    hubSet("mer-mer", isFinite(mer) ? hubR(mer) + "x" : "\u2014");
+    function split(x) { return total > 0 ? Math.round(x / total * 100) + "%" : "\u2014"; }
+    hubSet("mer-meta-split", hubFmt(v.meta) + " (" + split(v.meta) + ")");
+    hubSet("mer-google-split", hubFmt(v.google) + " (" + split(v.google) + ")");
+    hubSet("mer-tiktok-split", hubFmt(v.tiktok) + " (" + split(v.tiktok) + ")");
+    if (!isFinite(mer)) {
+      hubVerdict("mer-verdict", "warn", "Add your ad spend", "Enter spend for at least one channel to see your blended MER.");
+    } else if (mer >= 3) {
+      hubVerdict("mer-verdict", "good", "Strong blended efficiency", "MER " + hubR(mer) + "x across all channels — your blended return is healthy.");
+    } else if (mer >= 2) {
+      hubVerdict("mer-verdict", "warn", "Watch closely", "MER " + hubR(mer) + "x is thin — check which channel is dragging the blend down.");
+    } else {
+      hubVerdict("mer-verdict", "bad", "Weak blended efficiency", "MER " + hubR(mer) + "x is below 2.0x — you earn less than $2 per $1 of ad spend.");
+    }
+  }
+
+  /* init all tools */
+  hubPanel("tool-budget", updateBudget);
+  hubPanel("tool-breakeven", updateBreakeven);
+  hubPanel("tool-profit", updateProfit);
+  hubPanel("tool-cpp", updateCpp);
+  hubPanel("tool-ltv", updateLtv);
+  hubPanel("tool-mer", updateMer);
+  updateHealth();
 })();
 </script>
 
