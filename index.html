@@ -80,7 +80,7 @@
     radial-gradient(900px 500px at 85% -10%, rgba(200,245,66,.09), transparent 60%),
     radial-gradient(700px 420px at -10% 110%, rgba(200,245,66,.06), transparent 55%),
     linear-gradient(180deg, #0C0F12 0%, var(--bg) 100%); }
-  .hero::before { content: "GROWTH"; position: absolute; right: -2%; bottom: -4%; font-family: var(--font-display); font-weight: 700; font-size: clamp(120px, 21vw, 290px); line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.05); pointer-events: none; user-select: none; }
+  .hero::before { content: "GROWTH"; position: absolute; left: 50%; transform: translateX(-50%); bottom: -4%; font-family: var(--font-display); font-weight: 700; font-size: clamp(120px, 21vw, 290px); line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.05); pointer-events: none; user-select: none; }
   .hero-inner { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
   .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font-family: var(--font-mono); font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; font-size: 12px; margin-bottom: 22px; }
   .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(200,245,66,.5); animation: pulse 2.2s infinite; }
